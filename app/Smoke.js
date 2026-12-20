@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 // Very soft white smoke that slowly swirls behind the page (a small WebGL shader).
 // If WebGL is not available it quietly does nothing and the plain glow stays.
-const STRENGTH = 0.16; // how visible the smoke is (0.1 = barely there, 0.3 = obvious)
+const STRENGTH = 0.42; // how visible the smoke is (0.25 = very faint, 0.6 = obvious)
 const SPEED = 0.03; // how fast it drifts
 
 const VERT = `
@@ -58,12 +58,12 @@ void main() {
   vec2 r = vec2(fbm(p * 1.4 + 2.0 * q + vec2(1.7, 9.2) + t * 1.5),
                 fbm(p * 1.4 + 2.0 * q + vec2(8.3, 2.8) - t * 1.2));
   float f = fbm(p * 1.2 + 2.5 * r);
-  float wisp = smoothstep(0.35, 0.95, f);
+  float wisp = smoothstep(0.3, 0.85, f);
 
   // smoke gathers in soft pockets (top left and bottom right), a little everywhere else
   float zone = 0.55 * exp(-pow(length(uv - vec2(0.15, 0.85)) * 1.6, 2.0))
              + 0.45 * exp(-pow(length(uv - vec2(0.9, 0.15)) * 1.5, 2.0))
-             + 0.25;
+             + 0.3;
 
   float a = wisp * zone * uStrength;
   gl_FragColor = vec4(vec3(a), a); // premultiplied white

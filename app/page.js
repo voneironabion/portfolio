@@ -1,4 +1,5 @@
 import GlassFX from "./GlassFX";
+import Smoke from "./Smoke";
 import Particles from "./Particles";
 import Lanyard from "./Lanyard";
 import Showcase from "./Showcase";
@@ -81,7 +82,7 @@ const heroTags = ["Figma", "Wireframing", "Canva"];
 
 // Placeholder text, replace with your own
 const bio =
-  "I'm a UI/UX design student who loves turning complicated ideas into clean, easy-to-use interfaces. I start with wireframes, refine every screen in Figma, and bring the same eye for detail to the posters and infographics I make as a Public Relations Officer.";
+  "Hello! I am Von Eiron Abion, a 4th-year BSCS student from the SorSU-BC and a UI/UX designer with a passion for creating intuitive and visually appealing digital experiences. I specialize in graphic designing, and UI/UX design using tools like Figma and Canva to bring ideas to life. My goal is to turn complex concepts into clean, thoughtful, and meaningful designs that enhance user interaction and engagement.";
 const quote = "Turning ideas into clean, thoughtful, and meaningful design.";
 
 // UI/UX projects. Images live in /public
@@ -169,6 +170,7 @@ export default function Home() {
   return (
     <>
       <GlassFX />
+      <Smoke />
       <Particles />
 
       <header>
